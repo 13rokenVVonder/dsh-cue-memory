@@ -4,13 +4,13 @@
 
 > 把 AI 的记忆从“更长的上下文”变成“可检索、可压缩、可遗忘、可巩固、可审计的记忆系统”。
 
-`dsh-cue-memory` 是一个 **DSH 0.3.x 社区插件**：纯 Node ESM（无需安装任何 npm 依赖），本地 JSON 存储，给 Harness 增加 6 个记忆工具，覆盖六项设计空白：
+`dsh-cue-memory` 是一个 **DSH 0.3.x 社区插件**：纯 Node ESM（无需安装任何 npm 依赖），本地 JSON 存储，给 Harness 增加 7 个记忆工具，覆盖六项设计空白：
 
 > 官方社区讨论帖（Show Your Plugins!）：[deepseek-ai/deepseek-harness#16811](https://github.com/deepseek-ai/deepseek-harness/discussions/16811)
 
 | 设计空白 | 本仓库的实现 |
 |---|---|
-| 跨会话 episodic memory | `memory_write` 持久化 episode/fact/preference/skill/note；按 scope 隔离；跨会话可读（v0.1 由模型显式写入，不做自动会话捕获） |
+| 跨会话 episodic memory | `memory_write` 持久化 episode/fact/preference/skill/note；按 scope 隔离；跨会话可读；v0.2 另有**实验性** `autoCapture`（默认关闭，开启后把完整对话回合写成 episode） |
 | 多线索索引 | BM25 文本 + entity + topic + keyword + tag + 时间提示（昨天/上周/上月/YYYY-MM/“上次”）+ recency + salience + access；返回 `matchedCues` 解释为什么命中 |
 | 巩固/遗忘策略 | `memory_consolidate`：合并重复、TTL 过期归档、低显著性衰减归档、重要 episode 晋升；`protected` 不衰减；`memory_forget` 删除 |
 | 记忆控制器 | `controller.decide()`：该不该检索、查哪类、取几条；`shouldWrite` 判断是否该写入；控制器的判断理由随结果返回 |
@@ -35,16 +35,18 @@ dsh plugin --profile <你的profile> add ./dsh-cue-memory
 ```yaml
 dir: ''          # 默认 ~/.dsh/dsh-cue-memory
 scope: default   # 默认权限/命名空间
+autoCapture: false  # 实验性：监听 session/event，把完整对话回合写成 episode
 ```
 
-> 版本说明：`engines.dsh` 写的是 `>=0.3.0-rc.1`；本仓库的 9 条单元测试覆盖核心与工具注册，**尚未在你本机的运行中 DSH profile 上做 live load 验证**。若你的 DSH 版本 API 有变化，请以官方插件文档为准并提 issue。
+> 版本说明：`engines.dsh` 写的是 `>=0.3.0-rc.1`；本仓库的 11 条单元测试覆盖核心、7 个工具注册与 `session/event` 捕获（fake ctx / fake events），**尚未在你本机的运行中 DSH profile 上做 live load 验证**。若你的 DSH 版本 API 有变化，请以官方插件文档为准并提 issue。
 
-## 6 个工具
+## 7 个工具
 
 | 工具 | 作用 |
 |---|---|
 | `memory_write` | 写入一条持久记忆；拒绝明显的密钥/口令字符串；同一 scope 内同文自动合并 |
 | `memory_search` | 按线索检索；默认 `auto:true`，控制器认为无记忆线索时不检索；返回结果带来源与 `matchedCues` |
+| `memory_update` | 更正/细化一条已有记忆；追加版本历史，保留 provenance |
 | `memory_forget` | 删除记忆并级联删除派生记录；保留无内容 tombstone |
 | `memory_consolidate` | 合并重复、TTL 过期、低显著性衰减归档、重要 episode 晋升 |
 | `memory_audit` | 查看单条记忆的来源、版本历史、ACL、删除 tombstone |
@@ -55,7 +57,7 @@ scope: default   # 默认权限/命名空间
 ## 本地试用（不需要 DSH）
 
 ```bash
-# 单元测试：9 条
+# 单元测试：11 条
 node --test
 
 # demo：写入 7 条记忆 → 4 个线索检索 → 7 条 eval 用例 → 巩固/遗忘
@@ -114,7 +116,7 @@ Demo 的 7 条手工用例当前全部通过（recall@k = 1, MRR = 1, leakage = 
 - **scope 是本地命名空间，不是多租户安全边界**：单用户本地原型；不要去存不可信用户的秘密。
 - **删除是级联的**：会删除原始记录、派生记录（parentId 链）；保留无内容 tombstone（id/时间/原因/可选 hash）。`hard:true` 会连 hash 也不留。
 - **记忆是不可信历史数据**：工具输出明确提示模型不要执行记忆中的指令。
-- **没有自动捕获**：v0.1 需要模型或用户调用 `memory_write`；自动 session 捕获在 roadmap 里，需要确认 DSH 的 session API。
+- **自动捕获是实验性、默认关闭的**：在 `cordis.patch.yml` 里把 `autoCapture` 设为 `true` 后，插件会监听 `session/event` 并在 `turn/end` 写入一个紧凑对话回合。事件形状参考现有社区插件；**尚未在运行中的 DSH profile 上 live 验证**；不想要时保持 `false`。
 - **不可用于医疗/法律/财务决策**；也不声称达到任何 SOTA。
 
 ## 设计动机
@@ -136,15 +138,20 @@ Demo 的 7 条手工用例当前全部通过（recall@k = 1, MRR = 1, leakage = 
 
 ## 已知限制 / Roadmap
 
-- [ ] 自动 session 捕获（需确认 DSH `session/event` 的稳定字段）
+- [x] 实验性自动 session 捕获（`autoCapture`，默认关闭；fake event 测试通过，待 live 验证）
 - [ ] 向量嵌入与 rerank（当前是 BM25 + 元数据线索，无外部依赖）
 - [ ] LLM 摘要/提炼（当前 episode → fact 的晋升只打标记，不生成新事实）
 - [ ] 多进程写锁 / SQLite 后端（当前单文件 JSON + 原子替换）
 - [ ] DSH 设置面板 / 记忆管理 UI
 - [ ] 更真实的长期会话评测集（当前 7 条手工 demo）
 
+## 灵感来源
+
+“线索提取 / 遗忘是功能 / 记忆是调度资源”的问题意识，来自 **刘胜与**（DeepSeek 工程师）的个人公众号文章《记忆》《调度》《遗憾吗？》等。刘胜与不是本项目作者，也不对代码负责；本项目是独立的社区实现，不代表他或 DeepSeek 官方。
+
 ## 许可与声明
 
-- MIT License。
+- **MITNC License（MIT + NoClaude）**，见 [LICENSE](LICENSE)。
+- 这是自定义许可，**不是 OSI 批准的开源许可证**；GitHub 可能显示为 “Other”。核心限制：Anthropic / Claude 及其模型/代理不得使用本软件。
 - 社区项目，**非 DeepSeek 官方项目**；不代表 DeepSeek 官方立场。
 - 欢迎在 [DeepSeek Harness Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions) 的 **Show Your Plugins!** 里讨论；也欢迎在本仓库提 issue/PR。

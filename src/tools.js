@@ -137,6 +137,40 @@ export function registerTools(ctx, config = {}) {
   });
 
   register({
+    name: 'memory_update',
+    description: 'Correct or refine an existing memory record. Appends a version-history entry and keeps provenance; use this instead of writing a duplicate when a fact, date, or preference changes.',
+    parameters: {
+      type: 'object',
+      properties: {
+        id: { type: 'string', description: 'Memory id to update.' },
+        text: { type: 'string', description: 'Replacement memory text.' },
+        summary: { type: 'string', description: 'Replacement summary.' },
+        eventTime: { type: 'string', description: 'Replacement event time (ISO date/time).' },
+        entities: { type: 'array', items: { type: 'string' } },
+        topics: { type: 'array', items: { type: 'string' } },
+        keywords: { type: 'array', items: { type: 'string' } },
+        tags: { type: 'array', items: { type: 'string' } },
+        salience: { type: 'number', minimum: 0, maximum: 1 },
+        importance: { type: 'string', enum: ['low', 'normal', 'high', 'protected'] },
+        ttlDays: { type: 'number', minimum: 1 },
+      },
+      required: ['id'],
+      additionalProperties: false,
+    },
+    output: OUTPUT,
+    async execute(args) {
+      try {
+        const input = args && typeof args === 'object' ? args : {};
+        const { id, ...patch } = input;
+        const result = store.update(id, patch, { by: 'dsh-tool' });
+        return textResult(true, `Updated memory ${result.id} to version ${result.record.version}.`);
+      } catch (error) {
+        return errorText(error);
+      }
+    },
+  });
+
+  register({
     name: 'memory_forget',
     description: 'Delete a memory record when the user asks to forget it, when it is wrong, or when it is no longer allowed to be kept. This removes the record and any derived child records; a content-free tombstone and audit entry remain so deletion can be verified.',
     parameters: {

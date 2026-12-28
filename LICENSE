@@ -1,4 +1,4 @@
-MIT License
+MITNC License (MIT + NoClaude)
 
 Copyright (c) 2026 13rokenVVonder
 
@@ -11,6 +11,14 @@ furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
+
+Additional NoClaude condition:
+
+Notwithstanding the permission above, the Software may not be used, copied,
+modified, merged, published, distributed, sublicensed, or sold by Anthropic
+PBC or any of its subsidiaries or affiliates, or by any product or service
+branded "Claude", or for the purpose of training, fine-tuning, evaluating, or
+operating Claude or any other Anthropic model or agent.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

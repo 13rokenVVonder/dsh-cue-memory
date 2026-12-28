@@ -1,8 +1,8 @@
 {
   "name": "dsh-cue-memory",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A cue-based memory OS for DeepSeek Harness: episodic memory, multi-cue index, consolidation/forgetting, provenance and cue-retrieval evaluation.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "https://github.com/13rokenVVonder/dsh-cue-memory.git"
@@ -23,7 +23,10 @@
     "test",
     "README.md",
     "LICENSE",
-    "SECURITY.md"
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "CREDITS.md"
   ],
   "scripts": {
     "test": "node --test",

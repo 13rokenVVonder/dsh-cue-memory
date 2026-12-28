@@ -29,20 +29,21 @@ function tool(definitions, name) {
   return definition;
 }
 
-test('DSH plugin registers six memory tools and can write/search/audit/forget', async () => {
+test('DSH plugin registers seven memory tools and can write/search/update/audit/forget', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-cue-memory-plugin-'));
   const { ctx, definitions } = fakeCtx();
   try {
     const dispose = apply(ctx, { dir, scope: 'default' });
-    assert.equal(definitions.length, 6);
+    assert.equal(definitions.length, 7);
     assert.deepEqual(
       definitions.map((d) => d.name).sort(),
-      ['memory_audit', 'memory_consolidate', 'memory_forget', 'memory_search', 'memory_stats', 'memory_write'],
+      ['memory_audit', 'memory_consolidate', 'memory_forget', 'memory_search', 'memory_stats', 'memory_update', 'memory_write'],
     );
 
     const write = tool(definitions, 'memory_write');
     const search = tool(definitions, 'memory_search');
     const audit = tool(definitions, 'memory_audit');
+    const update = tool(definitions, 'memory_update');
     const forget = tool(definitions, 'memory_forget');
     const consolidate = tool(definitions, 'memory_consolidate');
     const stats = tool(definitions, 'memory_stats');
@@ -74,6 +75,13 @@ test('DSH plugin registers six memory tools and can write/search/audit/forget', 
     assert.equal(inspected.ok, true);
     assert.match(inspected.text, /test-session/);
     assert.match(inspected.text, /"version": 1/);
+
+    const updated = await update.execute({ id, summary: '更正后的摘要' });
+    assert.equal(updated.ok, true);
+    assert.match(updated.text, /version 2/);
+    const inspected2 = await audit.execute({ id });
+    assert.match(inspected2.text, /"version": 2/);
+    assert.match(inspected2.text, /更正后的摘要/);
 
     const report = await consolidate.execute({ scope: 'default' });
     assert.equal(report.ok, true);

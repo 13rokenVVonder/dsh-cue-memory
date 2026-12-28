@@ -53,7 +53,7 @@ DeepSeek 的 MLA、DSA、CED、CSA2、FP4 KV 缓存和 Engram 都在解决“单
 4. 生成 id、版本 1、provenance、history；
 5. 写审计日志并落盘。
 
-v0.1 是**显式写入**：由模型在用户说“记住”、给出长期偏好、做决定/承诺时调用。自动 session 捕获需要确认 DSH `session/event` 的稳定字段，放在 roadmap。
+v0.2 默认仍是**显式写入**：由模型在用户说“记住”、给出长期偏好、做决定/承诺时调用。另提供**实验性** `autoCapture`（默认 `false`）：开启后监听 `session/event`，在 `turn/end` 把完整的一轮对话写成 episode；事件形状参考现有社区插件，已在 fake event 测试中验证，**仍需在运行中的 DSH profile 上 live 验证**。
 
 ### 读取（read）
 
@@ -81,7 +81,7 @@ v0.1 是**显式写入**：由模型在用户说“记住”、给出长期偏�
 - **合并**：同 type 的精确重复（写入时已合并；consolidate 再兜底）与 near-duplicate（token Jaccard ≥ 0.9，且 token 数 ≥ 6）；合并时保留来源、合并 tags、累加 access、追加历史；
 - **TTL**：`expiresAt` 到期 → archived（`archiveReason: ttl`）；
 - **衰减**：`effective = salience × exp(-lastUsedDays / 45)`；若 `effective < 0.12` 且 `lastUsedDays > 30` → archived（`archiveReason: decay`）；`protected` 跳过；
-- **晋升**：episode 且事件已过 ≥ 7 天，且 `accessCount ≥ 3` 或 `salience ≥ 0.9` → 打 `promotedAt` 标记（v0.1 **不生成新的语义事实**；接 LLM 摘要器是下一步）；
+- **晋升**：episode 且事件已过 ≥ 7 天，且 `accessCount ≥ 3` 或 `salience ≥ 0.9` → 打 `promotedAt` 标记（v0.2 **不生成新的语义事实**；接 LLM 摘要器是下一步）；
 - 报告：merged / archived / expired / promoted / kept。
 
 `memory_forget` / `store.forget()`：
@@ -142,16 +142,16 @@ v0.1 是**显式写入**：由模型在用户说“记住”、给出长期偏�
 | DSA indexer | 单次前向 token 选择 | 可看作“线索选择器”的雏形；不是跨会话检索 |
 | MLA / CED / CSA2 / FP4 | 单次推理缓存压缩/复用/精度 | 本插件把它类比为“记忆压缩”；不替代模型内机制 |
 | Engram | 参数化条件记忆 | “权重里的记忆”；本插件是“模型外的记忆” |
-| DeepSeek Harness | Agent 框架/插件 | 本插件通过 `ctx.tools` 提供 6 个记忆工具；工具结果标注“历史数据不可信” |
+| DeepSeek Harness | Agent 框架/插件 | 本插件通过 `ctx.tools` 提供 7 个记忆工具（含 `memory_update`）；可选 `session/event` 自动捕获；工具结果标注“历史数据不可信” |
 
 **不是替代关系**：模型内记忆负责能力与效率；外部记忆负责跨会话、来源、权限、删除与可控遗忘。两者可以叠加。
 
 ## 9. 局限与下一步
 
-- 无自动 session 捕获；无向量嵌入；无 LLM 摘要/重写；无多进程写锁；无加密；JSON 全量读写，数据大时需换 SQLite/向量库。
+- 自动 session 捕获是实验性、默认关闭；无向量嵌入；无 LLM 摘要/重写；无多进程写锁；无加密；JSON 全量读写，数据大时需换 SQLite/向量库。
 - 控制器是启发式；near-dup 阈值/衰减参数未在真实数据上调过。
-- 尚未在运行中的 DSH profile 上做 live load；单元测试用 fake `ctx.tools` 验证了 6 个工具注册与调用。
-- 下一步优先级：① 确认 DSH session 事件做自动捕获；② 用 embedding/rerank 提升模糊线索；③ 接入 LLM 做 episode→fact 的摘要/晋升；④ 建更真实的评测集；⑤ DSH 设置面板。
+- 尚未在运行中的 DSH profile 上做 live load；11 条单元测试用 fake `ctx.tools` / fake `session/event` 验证了 7 个工具注册、调用与捕获。
+- 下一步优先级：① 在真实 DSH profile 上 live 验证 `autoCapture` 的事件形状；② 用 embedding/rerank 提升模糊线索；③ 接入 LLM 做 episode→fact 的摘要/晋升；④ 建更真实的评测集；⑤ DSH 设置面板。
 
 ## 10. 引用与致谢
 

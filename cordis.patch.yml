@@ -4,3 +4,4 @@
       config:
         dir: ''
         scope: default
+        autoCapture: false
