@@ -28,7 +28,7 @@ The human-memory framing — cue-based recall, forgetting as a feature, and memo
 
 Long context (MLA/DSA/CED/CSA2/FP4 KV cache) solves "how much fits in one request". Memory adds the other half: what survives across sessions, how it is found from a fuzzy cue, what should be forgotten, who wrote it, who can read it, and how to verify it was deleted.
 
-## What is in v0.2
+## What is in v0.3
 
 - **Cross-session episodic memory**: `memory_write` persists episode/fact/preference/skill/note records in a local JSON file; `scope` isolates namespaces.
 - **Experimental auto-capture (default OFF)**: with `autoCapture: true`, the plugin listens to `session/event` and at `turn/end` writes one compact "User: ... / Assistant: ..." episode. Tested with fake events; live DSH validation still pending.
@@ -37,19 +37,20 @@ Long context (MLA/DSA/CED/CSA2/FP4 KV cache) solves "how much fits in one reques
 - **Memory controller**: determines whether to retrieve, which types, how many; `shouldWrite` heuristic; no retrieval when there is no cue.
 - **Provenance/version/ACL/deletion**: source + content hash + version history + ACL scopes + audit. `memory_update` appends version history.
 - **Cue-based eval**: expected/forbidden/shouldRetrieve cases; reports recall@k, MRR, leakage, retrieval accuracy. Demo has 7 hand-written cases (all pass) — a smoke test, not a benchmark.
+- **SuperAgent-style role memory (v0.3 research prototype)**: one ledger, four views — `leader` (router), `worker:<id>`, `meeting:<id>`, `archive`; record types `brief`, `report`, `meeting`, `decision`, `archive`; worker-private `scratch`; task briefs, structured reports, meeting packs with decisions/actions/dissent, superseding decisions, immutable archive. Design note: [docs/SUPERAGENT_MEMORY.md](https://github.com/13rokenVVonder/dsh-cue-memory/blob/main/docs/SUPERAGENT_MEMORY.md). This is **not** a modification of `deepseek-ai/dsh-superagent-prototype`; it is an independent memory layer that could sit beside it.
 
 ## What it is not
 
 - Not an official DeepSeek project; not affiliated.
 - No embeddings/LLM calls; heuristic controller; JSON store; no encryption; not a multi-tenant security boundary.
-- No live DSH profile validation yet: 11 tests pass with fake `ctx.tools` and fake `session/event`.
+- No live DSH profile validation yet: 14 tests pass with fake `ctx.tools`, fake `session/event`, and fake role scopes.
 - The license is a custom MITNC (MIT + NoClaude); it is not an OSI-approved license.
 
 ## Questions for the team
 
 1. Is there a recommended way for community plugins to hook `session/event` for automatic episode capture (turn boundaries, user/assistant message ids) in 0.3.x? The current `autoCapture` follows the pattern used by existing community plugins; is it stable enough?
 2. For memory tools, is there a convention for scoping to a session/project (rather than a user-provided `scope` string)?
-3. Would a `memory` example or settings surface be useful in the official docs, or should this stay community-only?
+3. For a SuperAgent-style system, should the router's default memory view be global or partitioned per Thread/Ticket? And should worker scratch be fully invisible to the router, with only a "blocked reason" signal?
 4. Any preference on retrieval result format (plain text vs structured `output` with UI cards) for agent-facing memory tools?
 
 Happy to adjust the plugin format to whatever DSH 0.3.x expects. Feedback very welcome.

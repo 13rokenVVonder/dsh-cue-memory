@@ -19,6 +19,8 @@
 
 核心原则：**记忆是外挂系统，不是模型参数；先做“数据库 + 图书馆 + 管理员”，再谈模型内生记忆。**
 
+在此基础上，v0.3 还加了一层 **SuperAgent 角色记忆原型**（`src/superagent.js`）：同一本账本，按 `leader` / `worker:<id>` / `meeting:<id>` / `archive` 四张视图投影；支持任务简报（brief）、结构化报告（report）、worker 私有 scratch、会议记录（meeting）、决策（decision，含 supersedes）、不可变档案（archive）。它是研究/原型，**不是** `deepseek-ai/dsh-superagent-prototype` 的官方实现，也不修改那个仓库。详见 [docs/SUPERAGENT_MEMORY.md](docs/SUPERAGENT_MEMORY.md)。
+
 ## 安装（DSH profile）
 
 DSH 的官方贡献说明目前写着：**不接受外部 PR**；推荐社区插件 + Discussions。因此本仓库按社区插件方式发布：
@@ -38,7 +40,7 @@ scope: default   # 默认权限/命名空间
 autoCapture: false  # 实验性：监听 session/event，把完整对话回合写成 episode
 ```
 
-> 版本说明：`engines.dsh` 写的是 `>=0.3.0-rc.1`；本仓库的 11 条单元测试覆盖核心、7 个工具注册与 `session/event` 捕获（fake ctx / fake events），**尚未在你本机的运行中 DSH profile 上做 live load 验证**。若你的 DSH 版本 API 有变化，请以官方插件文档为准并提 issue。
+> 版本说明：`engines.dsh` 写的是 `>=0.3.0-rc.1`；本仓库的 14 条单元测试覆盖核心、7 个工具注册、`session/event` 捕获（fake ctx / fake events）与角色视图，**尚未在你本机的运行中 DSH profile 上做 live load 验证**。若你的 DSH 版本 API 有变化，请以官方插件文档为准并提 issue。
 
 ## 7 个工具
 
@@ -57,11 +59,14 @@ autoCapture: false  # 实验性：监听 session/event，把完整对话回合�
 ## 本地试用（不需要 DSH）
 
 ```bash
-# 单元测试：11 条
+# 单元测试：14 条
 node --test
 
 # demo：写入 7 条记忆 → 4 个线索检索 → 7 条 eval 用例 → 巩固/遗忘
 node examples/demo.js
+
+# SuperAgent 角色记忆 demo：leader / worker / meeting / archive 四张视图
+node examples/superagent_demo.js
 
 # CLI
 node src/cli.js --dir ./memory-data write --type episode --text "上次修了 attention 算子的 bug" --entities attention,bug

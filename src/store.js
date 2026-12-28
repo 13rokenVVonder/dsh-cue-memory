@@ -9,7 +9,7 @@ import {
 } from './cues.js';
 import { searchRecords, recordTokens } from './rank.js';
 
-const TYPES = ['episode', 'fact', 'preference', 'skill', 'note'];
+const TYPES = ['episode', 'fact', 'preference', 'skill', 'note', 'brief', 'report', 'meeting', 'archive', 'decision'];
 const IMPORTANCE = ['low', 'normal', 'high', 'protected'];
 
 function clamp(value, lo, hi) {
@@ -78,6 +78,15 @@ export class MemoryStore {
     return owners.includes(principal) || readers.includes(principal);
   }
 
+  _canReadAny(record, scopes, principal = 'local') {
+    const acl = record.acl || {};
+    const recordScopes = acl.scopes || ['default'];
+    if (!recordScopes.includes('*') && !recordScopes.some((s) => scopes.includes(s))) return false;
+    const owners = acl.owners || ['local'];
+    const readers = acl.readers || ['local'];
+    return owners.includes(principal) || readers.includes(principal);
+  }
+
   _makeAcl(input, scope) {
     const acl = input.acl && typeof input.acl === 'object' ? input.acl : {};
     return {
@@ -98,7 +107,10 @@ export class MemoryStore {
   }
 
   _id(type) {
-    const prefix = { episode: 'ep', fact: 'fact', preference: 'pref', skill: 'skill', note: 'note' }[type] || 'mem';
+    const prefix = {
+      episode: 'ep', fact: 'fact', preference: 'pref', skill: 'skill', note: 'note',
+      brief: 'brief', report: 'rep', meeting: 'mtg', archive: 'arc', decision: 'dec',
+    }[type] || 'mem';
     return `${prefix}_${Date.now().toString(36)}_${randomBytes(3).toString('hex')}`;
   }
 
@@ -233,9 +245,11 @@ export class MemoryStore {
     return { id, action: 'updated', record };
   }
 
-  search(query, { scope = 'default', limit = 5, types = null, principal = 'local' } = {}) {
+  searchInScopes(query, scopes = ['default'], { limit = 5, types = null, principal = 'local' } = {}) {
+    const targets = uniqueStrings(asArray(scopes));
+    if (!targets.length) return { query, scopes: targets, results: [], considered: 0 };
     const db = this._load();
-    const reader = (r) => r.status === 'active' && this._canRead(r, scope, principal);
+    const reader = (r) => r.status === 'active' && this._canReadAny(r, targets, principal);
     const readable = db.records.filter(reader);
     const results = searchRecords(readable, query, { limit, now: this.now(), types });
     const now = this._nowIso();
@@ -247,7 +261,12 @@ export class MemoryStore {
       }
     }
     if (results.length) this._save(db);
-    return { query, scope, results, considered: readable.length };
+    return { query, scopes: targets, results, considered: readable.length };
+  }
+
+  search(query, { scope = 'default', limit = 5, types = null, principal = 'local' } = {}) {
+    const result = this.searchInScopes(query, [scope], { limit, types, principal });
+    return { query, scope, results: result.results, considered: result.considered };
   }
 
   forget(id, { hard = false, reason = 'user request', by = 'local' } = {}) {

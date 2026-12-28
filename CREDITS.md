@@ -15,6 +15,7 @@
 ## 技术参考
 
 - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — 插件机制、`ctx.tools.register` 的 raw ToolDefinition 形状、bundle manifest。
+- [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) — `Source / Trigger / Thread / Eval / Mandate / Ticket / Assignment / Subscription` 领域模型、router/worker 分工与“注意力”原则；本仓库的 `RoleMemory` 是独立研究原型，不修改该仓库。
 - 社区插件 `zhangbowen028943/obsidian-memory-dsh-plugin`、`bonyz/dsh-shiyi-memory` — 参考了 bundle manifest、工具注册与 `session/event` 自动捕获的写法。
 
 ## 许可

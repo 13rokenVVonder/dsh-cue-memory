@@ -67,7 +67,7 @@ export function registerTools(ctx, config = {}) {
     parameters: {
       type: 'object',
       properties: {
-        type: { type: 'string', enum: ['episode', 'fact', 'preference', 'skill', 'note'], description: 'Kind of memory.' },
+        type: { type: 'string', enum: ['episode', 'fact', 'preference', 'skill', 'note', 'brief', 'report', 'meeting', 'archive', 'decision'], description: 'Kind of memory.' },
         text: { type: 'string', description: 'The durable memory text.' },
         summary: { type: 'string', description: 'Optional one-line summary.' },
         eventTime: { type: 'string', description: 'When the event happened (ISO date/time). Defaults to now.' },

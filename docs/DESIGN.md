@@ -150,7 +150,7 @@ v0.2 默认仍是**显式写入**：由模型在用户说“记住”、给出�
 
 - 自动 session 捕获是实验性、默认关闭；无向量嵌入；无 LLM 摘要/重写；无多进程写锁；无加密；JSON 全量读写，数据大时需换 SQLite/向量库。
 - 控制器是启发式；near-dup 阈值/衰减参数未在真实数据上调过。
-- 尚未在运行中的 DSH profile 上做 live load；11 条单元测试用 fake `ctx.tools` / fake `session/event` 验证了 7 个工具注册、调用与捕获。
+- 尚未在运行中的 DSH profile 上做 live load；14 条单元测试用 fake `ctx.tools` / fake `session/event` 验证了 7 个工具注册、调用、捕获与角色视图。
 - 下一步优先级：① 在真实 DSH profile 上 live 验证 `autoCapture` 的事件形状；② 用 embedding/rerank 提升模糊线索；③ 接入 LLM 做 episode→fact 的摘要/晋升；④ 建更真实的评测集；⑤ DSH 设置面板。
 
 ## 10. 引用与致谢
@@ -158,3 +158,9 @@ v0.2 默认仍是**显式写入**：由模型在用户说“记住”、给出�
 - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（插件机制、`ctx.tools.register` 的 raw ToolDefinition 形状）
 - 社区插件 `zhangbowen028943/obsidian-memory-dsh-plugin`、`bonyz/dsh-shiyi-memory`（参考了 bundle manifest 与工具注册方式）
 - 记忆/遗忘的人类视角来自刘胜与的《记忆》《调度》等个人文章；本文仅借用其问题意识，不声称任何技术等价。
+
+## 11. SuperAgent 角色记忆（v0.3）
+
+`src/superagent.js` 在同一 store 上提供 `RoleMemory`：`leader`、`worker:<id>`、`meeting:<id>`、`archive` 四张视图；记录类型扩展为 `brief` / `report` / `meeting` / `archive` / `decision`；`searchInScopes` 允许一个角色读多个 scope。
+
+设计动机、四种视图的权限矩阵、会议协议、档案馆规则、决策 supersedes、注意力预算与安全边界见 [SUPERAGENT_MEMORY.md](SUPERAGENT_MEMORY.md)。`test/superagent.test.js` 验证了“brief 只给 leader+该 worker；report 给 leader+该 worker+archive；scratch 只有 worker；会议只给参与者；archive 不是所有 worker 都能看”。
