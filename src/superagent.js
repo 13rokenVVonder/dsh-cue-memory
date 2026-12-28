@@ -180,10 +180,29 @@ export class RoleMemory {
   }
 
   roleOf(role) {
-    // Accept either a full scope ("worker:w1") or a worker id ("w1").
+    // Accept either a full scope ("worker:w1", "side:s1") or a worker id ("w1").
     if (typeof role !== 'string') return null;
-    if (role === this.leader || role === this.archive || role.startsWith('worker:') || role.startsWith('meeting:')) return role;
+    if (role === this.leader || role === this.archive || role.startsWith('worker:')
+      || role.startsWith('meeting:') || role.startsWith('side:')) return role;
     return this.worker(role);
+  }
+
+  /** Side-session finding: written to side:<id>, readable by leader, never parent-writable. */
+  sideFinding({ side, question, finding, parentId = null, readers = [] }) {
+    const target = this.roleOf(side.startsWith('side:') ? side : `side:${side}`);
+    return this._remember({
+      owner: target,
+      readers: [this.leader, ...readers.map((r) => this.roleOf(r))],
+      type: 'note',
+      text: `Side question: ${question}\nFinding: ${finding}`,
+      summary: `side ${target}: ${question}`,
+      entities: [target],
+      topics: ['superagent', 'side', 'finding'],
+      keywords: [target, 'side', 'finding'],
+      tags: ['superagent', 'side', 'finding', `role:${target}`],
+      importance: 'normal',
+      parentId,
+    });
   }
 
   /** A role's view of the ledger, optionally filtered by a query and record types. */

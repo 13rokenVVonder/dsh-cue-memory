@@ -1,6 +1,6 @@
 Hi DSH team,
 
-I read the public `dsh-superagent-prototype` docs (000–007) and wrote a short design note about the memory layer it does **not** define: [docs/SUPERAGENT_MEMORY.md](https://github.com/13rokenVVonder/dsh-cue-memory/blob/main/docs/SUPERAGENT_MEMORY.md). The repo also has a small runnable prototype, `RoleMemory`, in `src/superagent.js` (14 tests, no npm dependencies). This is an independent community research prototype; it does not modify `dsh-superagent`.
+I read the public `dsh-superagent-prototype` docs (000–007) and wrote a short design note about the memory layer it does **not** define: [docs/SUPERAGENT_MEMORY.md](https://github.com/13rokenVVonder/dsh-cue-memory/blob/main/docs/SUPERAGENT_MEMORY.md). The repo also has a small runnable prototype, `RoleMemory`, in `src/superagent.js` (17 tests, no npm dependencies). This is an independent community research prototype; it does not modify `dsh-superagent`.
 
 The human-memory framing (cue-based recall, forgetting as a feature, memory as a scheduled resource) is inspired by **刘胜与** (a DeepSeek engineer) in his personal essays 《记忆》/《调度》/《遗憾吗？》.
 

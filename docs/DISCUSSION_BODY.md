@@ -36,7 +36,7 @@ Long context (MLA/DSA/CED/CSA2/FP4 KV cache) solves "how much fits in one reques
 
 - Not an official DeepSeek project; not affiliated.
 - No embeddings/LLM calls; heuristic controller; JSON store; no encryption; not a multi-tenant security boundary.
-- No live DSH profile validation yet: 16 tests pass with fake `ctx.tools`, fake `session/event`, fake role scopes, and fake role OKRs.
+- No live DSH profile validation yet: 17 tests pass with fake `ctx.tools`, fake `session/event`, fake role scopes, and fake role OKRs.
 - The license is a custom MITNC (MIT + NoClaude); it is not an OSI-approved license.
 
 ## Questions for the team

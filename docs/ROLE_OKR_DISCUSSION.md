@@ -22,7 +22,7 @@ I adapted the human OKR discipline we discussed in a personal OKR (O is a direct
 
 **Side is not a worker.** It should not inherit the parent's O/goal; it should get a bounded side objective and a `side:<id>` scope. If it finds something that requires the parent to change, it escalates (a message/question to the parent), rather than mutating parent decisions. This keeps sidechat's current read-only/fork semantics and gives side a reason to exist without becoming a shadow worker.
 
-Runnable prototype: `src/role-okr.js` (RoleOKR.define/check/review/view/done), `okr` and `evidence` record types; 16 tests pass; demo at `examples/role_okr_demo.js`. It is an independent research prototype, not a change to DSH or `dsh-superagent-prototype`.
+Runnable prototype: `src/role-okr.js` (RoleOKR.define/check/review/view/done), `okr` and `evidence` record types; 17 tests pass; demo at `examples/role_okr_demo.js`. It is an independent research prototype, not a change to DSH or `dsh-superagent-prototype`.
 
 Design note: https://github.com/13rokenVVonder/dsh-cue-memory/blob/main/docs/ROLE_OKR.md
 Repo: https://github.com/13rokenVVonder/dsh-cue-memory

@@ -46,7 +46,7 @@ scope: default   # 默认权限/命名空间
 autoCapture: false  # 实验性：监听 session/event，把完整对话回合写成 episode
 ```
 
-> 版本说明：`engines.dsh` 写的是 `>=0.3.0-rc.1`；本仓库的 16 条单元测试覆盖核心、7 个工具注册、`session/event` 捕获（fake ctx / fake events）、角色视图与角色 OKR，**尚未在你本机的运行中 DSH profile 上做 live load 验证**。若你的 DSH 版本 API 有变化，请以官方插件文档为准并提 issue。
+> 版本说明：`engines.dsh` 写的是 `>=0.3.0-rc.1`；本仓库的 17 条单元测试覆盖核心、7 个工具注册、`session/event` 捕获（fake ctx / fake events）、角色视图与角色 OKR，**尚未在你本机的运行中 DSH profile 上做 live load 验证**。若你的 DSH 版本 API 有变化，请以官方插件文档为准并提 issue。
 
 ## 7 个工具
 
@@ -65,7 +65,7 @@ autoCapture: false  # 实验性：监听 session/event，把完整对话回合�
 ## 本地试用（不需要 DSH）
 
 ```bash
-# 单元测试：16 条
+# 单元测试：17 条
 node --test
 
 # demo：写入 7 条记忆 → 4 个线索检索 → 7 条 eval 用例 → 巩固/遗忘

@@ -86,3 +86,20 @@ test('decisions and archive: readers, supersession, and archive isolation', () =
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('side finding: side:<id> and leader can read; workers and other sides cannot', () => {
+  const { dir, roles } = fresh();
+  try {
+    const finding = roles.sideFinding({
+      side: 's1',
+      question: 'KV cache 索引边界是不是根因？',
+      finding: '是，先修 index 边界，不需要改 kernel 主体',
+    });
+    assert.equal(roles.view('side:s1', 'KV cache 索引边界').results[0].id, finding.id);
+    assert.equal(roles.view('leader', 'KV cache 索引边界').results[0].id, finding.id);
+    assert.equal(roles.view('worker:w1', 'KV cache 索引边界').results.length, 0);
+    assert.equal(roles.view('side:s2', 'KV cache 索引边界').results.length, 0);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
