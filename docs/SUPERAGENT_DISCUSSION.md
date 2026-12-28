@@ -4,6 +4,8 @@ I read the public `dsh-superagent-prototype` docs (000–007) and wrote a short 
 
 The human-memory framing (cue-based recall, forgetting as a feature, memory as a scheduled resource) is inspired by **刘胜与** (a DeepSeek engineer) in his personal essays 《记忆》/《调度》/《遗憾吗？》.
 
+Update: v0.4 adds a **role-specific OKR** layer for leader, worker and side; see [Role OKR discussion #16816](https://github.com/deepseek-ai/deepseek-harness/discussions/16816) and [docs/ROLE_OKR.md](https://github.com/13rokenVVonder/dsh-cue-memory/blob/main/docs/ROLE_OKR.md).
+
 What I think the prototype already does well: authority is separated from context (`Mandate/Ticket` vs `Thread/Subscription`); workers have isolated sessions/directories; "take as little human attention as possible" is a real design rule.
 
 The memory-layer gaps I see from the public docs:

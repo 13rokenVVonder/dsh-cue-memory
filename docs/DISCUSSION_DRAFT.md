@@ -28,7 +28,7 @@ The human-memory framing — cue-based recall, forgetting as a feature, and memo
 
 Long context (MLA/DSA/CED/CSA2/FP4 KV cache) solves "how much fits in one request". Memory adds the other half: what survives across sessions, how it is found from a fuzzy cue, what should be forgotten, who wrote it, who can read it, and how to verify it was deleted.
 
-## What is in v0.3
+## What is in v0.4
 
 - **Cross-session episodic memory**: `memory_write` persists episode/fact/preference/skill/note records in a local JSON file; `scope` isolates namespaces.
 - **Experimental auto-capture (default OFF)**: with `autoCapture: true`, the plugin listens to `session/event` and at `turn/end` writes one compact "User: ... / Assistant: ..." episode. Tested with fake events; live DSH validation still pending.
@@ -38,12 +38,13 @@ Long context (MLA/DSA/CED/CSA2/FP4 KV cache) solves "how much fits in one reques
 - **Provenance/version/ACL/deletion**: source + content hash + version history + ACL scopes + audit. `memory_update` appends version history.
 - **Cue-based eval**: expected/forbidden/shouldRetrieve cases; reports recall@k, MRR, leakage, retrieval accuracy. Demo has 7 hand-written cases (all pass) — a smoke test, not a benchmark.
 - **SuperAgent-style role memory (v0.3 research prototype)**: one ledger, four views — `leader` (router), `worker:<id>`, `meeting:<id>`, `archive`; record types `brief`, `report`, `meeting`, `decision`, `archive`; worker-private `scratch`; task briefs, structured reports, meeting packs with decisions/actions/dissent, superseding decisions, immutable archive. Design note: [docs/SUPERAGENT_MEMORY.md](https://github.com/13rokenVVonder/dsh-cue-memory/blob/main/docs/SUPERAGENT_MEMORY.md); Ideas discussion: https://github.com/deepseek-ai/deepseek-harness/discussions/16814. This is **not** a modification of `deepseek-ai/dsh-superagent-prototype`; it is an independent memory layer that could sit beside it.
+- **Role-specific OKR (v0.4)**: leader/router, worker:<id>, side:<id> each have different O, KRs, guardrails, "not doing" and separate `done` evidence. Side is modeled after DSH sidechat: read-only fork, no parent goal inheritance, no side-of-side, findings escalate rather than mutate parent. Design note: [docs/ROLE_OKR.md](https://github.com/13rokenVVonder/dsh-cue-memory/blob/main/docs/ROLE_OKR.md); Ideas discussion: https://github.com/deepseek-ai/deepseek-harness/discussions/16816.
 
 ## What it is not
 
 - Not an official DeepSeek project; not affiliated.
 - No embeddings/LLM calls; heuristic controller; JSON store; no encryption; not a multi-tenant security boundary.
-- No live DSH profile validation yet: 14 tests pass with fake `ctx.tools`, fake `session/event`, and fake role scopes.
+- No live DSH profile validation yet: 16 tests pass with fake `ctx.tools`, fake `session/event`, fake role scopes, and fake role OKRs.
 - The license is a custom MITNC (MIT + NoClaude); it is not an OSI-approved license.
 
 ## Questions for the team

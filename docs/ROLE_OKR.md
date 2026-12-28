@@ -1,6 +1,7 @@
 # 角色 OKR：leader / worker / side 不同的目标，不同的“已完成”
 
 > 独立社区研究，不是 DeepSeek 官方文档。问题意识来自我们在个人 OKR 里讨论过的原则：“O 是方向；KR 是‘到点拿证据核对一次事实变了没有’；护栏不是 KR；不把 OKR 变成周 KPI；复盘五步”。这里把它翻译成 **SuperAgent 的 leader/router、worker、side 三种角色**。
+> 官方 DSH Ideas 讨论帖：[deepseek-ai/deepseek-harness#16816](https://github.com/deepseek-ai/deepseek-harness/discussions/16816)。
 
 ## 1. 人类 OKR 的五条原则，怎么迁移
 
