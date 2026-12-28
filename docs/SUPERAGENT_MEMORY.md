@@ -2,6 +2,7 @@
 
 > 独立社区研究，不是 DeepSeek 官方文档，也不修改 `deepseek-ai/dsh-superagent-prototype`。
 > 参考了该仓库公开的 `docs/000-philosophy.md` 到 `docs/007-architecture.md`，以及本仓库的 `RoleMemory` 原型。
+> 官方 DSH Ideas 讨论帖：[deepseek-ai/deepseek-harness#16814](https://github.com/deepseek-ai/deepseek-harness/discussions/16814)。
 
 ## 1. 先说 SuperAgent 已经做对了什么
 
