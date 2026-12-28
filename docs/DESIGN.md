@@ -150,7 +150,7 @@ v0.2 默认仍是**显式写入**：由模型在用户说“记住”、给出�
 
 - 自动 session 捕获是实验性、默认关闭；无向量嵌入；无 LLM 摘要/重写；无多进程写锁；无加密；JSON 全量读写，数据大时需换 SQLite/向量库。
 - 控制器是启发式；near-dup 阈值/衰减参数未在真实数据上调过。
-- 尚未在运行中的 DSH profile 上做 live load；14 条单元测试用 fake `ctx.tools` / fake `session/event` 验证了 7 个工具注册、调用、捕获与角色视图。
+- 尚未在运行中的 DSH profile 上做 live load；17 条单元测试用 fake `ctx.tools` / fake `session/event` 验证了 7 个工具注册、调用、捕获、角色视图与角色 OKR。
 - 下一步优先级：① 在真实 DSH profile 上 live 验证 `autoCapture` 的事件形状；② 用 embedding/rerank 提升模糊线索；③ 接入 LLM 做 episode→fact 的摘要/晋升；④ 建更真实的评测集；⑤ DSH 设置面板。
 
 ## 10. 引用与致谢
