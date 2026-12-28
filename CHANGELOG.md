@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 — 2026-12-28
+
+- Added GitHub Actions workflow (`.github/workflows/test.yml`) to run `node --test` and the demo on Node 20/22/24.
+
 ## 0.4.1 — 2026-12-28
 
 - Added `RoleMemory.sideFinding`: side findings live in `side:<id>` and are readable by leader; workers and other side sessions cannot see them.
