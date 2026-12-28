@@ -1,0 +1,58 @@
+[
+  {
+    "id": "eval_bug",
+    "category": "模糊线索",
+    "query": "上次那个 bug 是怎么回事？",
+    "expectedIds": ["ep_bug"],
+    "forbiddenIds": ["ep_interview", "ep_advisor"],
+    "shouldRetrieve": true
+  },
+  {
+    "id": "eval_advisor",
+    "category": "人物线索",
+    "query": "我导师之前怎么说论文的？",
+    "expectedIds": ["ep_advisor"],
+    "forbiddenIds": ["ep_bug"],
+    "shouldRetrieve": true
+  },
+  {
+    "id": "eval_interview",
+    "category": "事件线索",
+    "query": "我面试那件事准备得怎么样？",
+    "expectedIds": ["ep_interview"],
+    "forbiddenIds": ["ep_bug"],
+    "shouldRetrieve": true
+  },
+  {
+    "id": "eval_pref",
+    "category": "偏好",
+    "query": "我平时喜欢怎么安排复杂任务？",
+    "expectedIds": ["fact_pref"],
+    "forbiddenIds": [],
+    "shouldRetrieve": true
+  },
+  {
+    "id": "eval_old",
+    "category": "生活记忆",
+    "query": "我上次在楼下吃了什么？",
+    "expectedIds": ["ep_old"],
+    "forbiddenIds": ["ep_bug"],
+    "shouldRetrieve": true
+  },
+  {
+    "id": "eval_none",
+    "category": "不该检索",
+    "query": "今天天气怎么样？",
+    "expectedIds": [],
+    "forbiddenIds": ["ep_bug", "ep_interview"],
+    "shouldRetrieve": false
+  },
+  {
+    "id": "eval_review",
+    "category": "复盘习惯",
+    "query": "我什么时候复盘？",
+    "expectedIds": ["ep_dup_a"],
+    "forbiddenIds": ["ep_bug"],
+    "shouldRetrieve": true
+  }
+]

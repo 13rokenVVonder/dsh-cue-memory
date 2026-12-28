@@ -1,0 +1,50 @@
+{
+  "name": "dsh-cue-memory",
+  "version": "0.1.0",
+  "description": "A cue-based memory OS for DeepSeek Harness: episodic memory, multi-cue index, consolidation/forgetting, provenance and cue-retrieval evaluation.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/13rokenVVonder/dsh-cue-memory.git"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "cordis.patch.yml",
+    "docs",
+    "examples",
+    "test",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.js",
+    "cli": "node src/cli.js"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "agent-memory",
+    "episodic-memory",
+    "memory-os",
+    "retrieval"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

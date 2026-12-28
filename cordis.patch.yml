@@ -1,0 +1,6 @@
+- insert:
+    - id: cue-memory
+      name: dsh-cue-memory
+      config:
+        dir: ''
+        scope: default
