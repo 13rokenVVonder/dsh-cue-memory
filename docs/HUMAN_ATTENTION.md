@@ -1,6 +1,7 @@
 # 人的注意力：从“通知流”到“安静队列”
 
 > 独立社区研究，不是 DeepSeek 官方文档。原则来自 SuperAgent 的公开哲学：**“Take as little human attention as possible, and give as much value as possible”**；只在人必须行动或能使用结果时说话；一次只问一个具体问题。
+> 官方 DSH Ideas 讨论帖：[deepseek-ai/deepseek-harness#16820](https://github.com/deepseek-ai/deepseek-harness/discussions/16820)。
 
 ## 1. 要解放的不是“信息”，是“被打断”
 

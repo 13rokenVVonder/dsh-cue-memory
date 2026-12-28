@@ -39,3 +39,5 @@ Human OKR framing inspired by 刘胜与's personal essays (《记忆》《调度
 
 Thanks!
 13rokenVVonder
+
+Update: v0.5 adds the `human` OKR template and the attention queue (one question at a time, quiet hours, daily budget, catch-up digest): https://github.com/deepseek-ai/deepseek-harness/discussions/16820

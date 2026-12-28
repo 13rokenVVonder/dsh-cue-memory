@@ -11,6 +11,8 @@
 > SuperAgent 记忆研究帖（Ideas）：[deepseek-ai/deepseek-harness#16814](https://github.com/deepseek-ai/deepseek-harness/discussions/16814)
 >
 > 角色 OKR 研究帖（Ideas）：[deepseek-ai/deepseek-harness#16816](https://github.com/deepseek-ai/deepseek-harness/discussions/16816)
+>
+> 人的注意力队列研究帖（Ideas）：[deepseek-ai/deepseek-harness#16820](https://github.com/deepseek-ai/deepseek-harness/discussions/16820)
 
 | 设计空白 | 本仓库的实现 |
 |---|---|
