@@ -29,6 +29,7 @@ Four questions I'd love the team's view on:
 3. Is the right primitive an asynchronous "meeting pack" rather than a live multi-agent meeting?
 4. What are the archive retention/deletion boundaries (what must be kept, what should expire)?
 
+Plugin discussion: https://github.com/deepseek-ai/deepseek-harness/discussions/16811
 Repo: https://github.com/13rokenVVonder/dsh-cue-memory
 Prototype: `src/superagent.js`, `test/superagent.test.js`, `docs/SUPERAGENT_MEMORY.md`
 License: MITNC (MIT + NoClaude); not an OSI license. Not an official DeepSeek project.
