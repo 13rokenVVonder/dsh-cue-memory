@@ -27,6 +27,8 @@
 
 v0.4 加 **角色 OKR**（`src/role-okr.js`）：借鉴人类 OKR 的“O 是方向，KR 是事实变了 + 证据，护栏不是 KR，不把 OKR 变周 KPI”，给 `leader` / `worker:<id>` / `side:<id>` 三套不同的 O、KR、护栏、不做与“已完成”证据；side 的边界对齐 DSH sidechat 的只读/fork 语义。见 [docs/ROLE_OKR.md](docs/ROLE_OKR.md)。
 
+v0.5 加 **人的注意力队列**（`src/attention.js`）：一次只问一个问题、去重、quiet hours、每日打断预算、catch-up 摘要；给人新增 `human` OKR（注意力是预算，不是 KPI）。见 [docs/HUMAN_ATTENTION.md](docs/HUMAN_ATTENTION.md)。
+
 ## 安装（DSH profile）
 
 DSH 的官方贡献说明目前写着：**不接受外部 PR**；推荐社区插件 + Discussions。因此本仓库按社区插件方式发布：
@@ -46,7 +48,7 @@ scope: default   # 默认权限/命名空间
 autoCapture: false  # 实验性：监听 session/event，把完整对话回合写成 episode
 ```
 
-> 版本说明：`engines.dsh` 写的是 `>=0.3.0-rc.1`；本仓库的 17 条单元测试覆盖核心、7 个工具注册、`session/event` 捕获（fake ctx / fake events）、角色视图与角色 OKR，**尚未在你本机的运行中 DSH profile 上做 live load 验证**。若你的 DSH 版本 API 有变化，请以官方插件文档为准并提 issue。
+> 版本说明：`engines.dsh` 写的是 `>=0.3.0-rc.1`；本仓库的 22 条单元测试覆盖核心、7 个工具注册、`session/event` 捕获（fake ctx / fake events）、角色视图、角色 OKR 与注意力队列，**尚未在你本机的运行中 DSH profile 上做 live load 验证**。若你的 DSH 版本 API 有变化，请以官方插件文档为准并提 issue。
 
 ## 7 个工具
 
@@ -65,7 +67,7 @@ autoCapture: false  # 实验性：监听 session/event，把完整对话回合�
 ## 本地试用（不需要 DSH）
 
 ```bash
-# 单元测试：17 条
+# 单元测试：22 条
 node --test
 
 # demo：写入 7 条记忆 → 4 个线索检索 → 7 条 eval 用例 → 巩固/遗忘
@@ -76,6 +78,9 @@ node examples/superagent_demo.js
 
 # 角色 OKR demo：leader / worker / side 三套 O、KR、done 证据
 node examples/role_okr_demo.js
+
+# 人的注意力队列 demo：一次一个问题、去重、quiet hours、daily budget、catch-up
+node examples/attention_demo.js
 
 # CLI
 node src/cli.js --dir ./memory-data write --type episode --text "上次修了 attention 算子的 bug" --entities attention,bug

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — 2026-12-28
+
+- Added **human attention queue** (`src/attention.js`, `AttentionManager`): one question at a time, dedupe by key, quiet hours (critical bypass), daily interrupt budget, catch-up digest (needs/notices/answered), and attention stats.
+- Added `human` OKR template (`defaultRoleOKR('human')`): attention is a budget, not a KPI; completed = answered decisions/digest acknowledged, not message count.
+- Added `docs/HUMAN_ATTENTION.md`, `examples/attention_demo.js`, `test/attention.test.js`; test count 17 → 22.
+
 ## 0.4.2 — 2026-12-28
 
 - Added GitHub Actions workflow (`.github/workflows/test.yml`) to run `node --test` and the demo on Node 20/22/24.

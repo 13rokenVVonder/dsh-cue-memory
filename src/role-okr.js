@@ -7,6 +7,29 @@
 import { uniqueStrings } from './cues.js';
 
 export function defaultRoleOKR(role) {
+  if (role === 'human') {
+    return {
+      objective: '把注意力留给只有人能做的判断、创造和关系；其余交给系统。',
+      keyResults: [
+        { id: 'H1', text: '每次打断都有明确的问题/决定理由；没有“只是同步”的打断。' },
+        { id: 'H2', text: '同一时间最多一个待回答的问题；低优先级进摘要。' },
+        { id: 'H3', text: '一份 catch-up 摘要能回答：什么变了、什么卡住、需要我决定什么；不读原始日志。' },
+        { id: 'H4', text: '已经回答/决定的事不再问第二遍；在记忆中可查。' },
+      ],
+      guardrails: [
+        '不牺牲睡眠、健康、关系',
+        'quiet hours 不打断（critical 除外）',
+        '不把响应速度当 KPI',
+        '可以拒绝、延后、要求摘要',
+      ],
+      notDoing: [
+        '不把“忙”当价值',
+        '不做 worker 的活',
+        '不追日消息数',
+        '不被通知牵着走',
+      ],
+    };
+  }
   if (role === 'leader') {
     return {
       objective: '用最少的人类注意力，让正确的工作被授权、推进、验收。',
@@ -85,15 +108,16 @@ function normalizeKRs(list) {
 }
 
 export class RoleOKR {
-  constructor({ store, leader = 'leader' } = {}) {
+  constructor({ store, leader = 'leader', human = 'human' } = {}) {
     if (!store) throw new Error('RoleOKR requires a store');
     this.store = store;
     this.leader = leader;
+    this.human = human;
   }
 
   roleOf(role) {
     if (typeof role !== 'string') throw new Error('role must be a string');
-    if (role === this.leader || role.startsWith('worker:') || role.startsWith('side:')) return role;
+    if (role === this.leader || role === this.human || role.startsWith('worker:') || role.startsWith('side:')) return role;
     throw new Error(`unknown role: ${role} (expected leader, worker:<id>, side:<id>)`);
   }
 

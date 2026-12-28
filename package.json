@@ -1,7 +1,7 @@
 {
   "name": "dsh-cue-memory",
-  "version": "0.4.2",
-  "description": "A cue-based memory OS for DeepSeek Harness: episodic memory, multi-cue index, consolidation/forgetting, provenance, cue-retrieval evaluation, SuperAgent-style leader/worker/meeting/archive views, and role-specific OKRs for leader, worker and side.",
+  "version": "0.5.0",
+  "description": "A cue-based memory OS for DeepSeek Harness: episodic memory, multi-cue index, consolidation/forgetting, provenance, cue-retrieval evaluation, SuperAgent-style leader/worker/meeting/archive views, role-specific OKRs for leader/worker/side, and a human attention queue with quiet hours, daily budget and catch-up digest.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",

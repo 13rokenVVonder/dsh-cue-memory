@@ -27,6 +27,14 @@ test('default role OKRs differ: leader, worker, side have different O and KRs', 
   assert.ok(side.guardrails.some((x) => /不继承 parent/.test(x)));
 });
 
+test('human OKR is about protecting attention, not maximizing output', () => {
+  const human = defaultRoleOKR('human');
+  assert.match(human.objective, /注意力/);
+  assert.ok(human.keyResults.some((k) => /一个待回答/.test(k.text)));
+  assert.ok(human.keyResults.some((k) => /catch-up/.test(k.text)));
+  assert.ok(human.notDoing.some((x) => /不被通知牵着走/.test(x)));
+});
+
 test('role OKR visibility and done evidence are separate per role', () => {
   const { dir, store, okr } = fresh();
   try {
