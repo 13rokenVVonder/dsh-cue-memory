@@ -9,7 +9,7 @@ import {
 } from './cues.js';
 import { searchRecords, recordTokens } from './rank.js';
 
-const TYPES = ['episode', 'fact', 'preference', 'skill', 'note', 'brief', 'report', 'meeting', 'archive', 'decision'];
+const TYPES = ['episode', 'fact', 'preference', 'skill', 'note', 'brief', 'report', 'meeting', 'archive', 'decision', 'okr', 'evidence'];
 const IMPORTANCE = ['low', 'normal', 'high', 'protected'];
 
 function clamp(value, lo, hi) {
@@ -110,6 +110,7 @@ export class MemoryStore {
     const prefix = {
       episode: 'ep', fact: 'fact', preference: 'pref', skill: 'skill', note: 'note',
       brief: 'brief', report: 'rep', meeting: 'mtg', archive: 'arc', decision: 'dec',
+      okr: 'okr', evidence: 'ev',
     }[type] || 'mem';
     return `${prefix}_${Date.now().toString(36)}_${randomBytes(3).toString('hex')}`;
   }

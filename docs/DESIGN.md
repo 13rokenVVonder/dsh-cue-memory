@@ -164,3 +164,5 @@ v0.2 默认仍是**显式写入**：由模型在用户说“记住”、给出�
 `src/superagent.js` 在同一 store 上提供 `RoleMemory`：`leader`、`worker:<id>`、`meeting:<id>`、`archive` 四张视图；记录类型扩展为 `brief` / `report` / `meeting` / `archive` / `decision`；`searchInScopes` 允许一个角色读多个 scope。
 
 设计动机、四种视图的权限矩阵、会议协议、档案馆规则、决策 supersedes、注意力预算与安全边界见 [SUPERAGENT_MEMORY.md](SUPERAGENT_MEMORY.md)。`test/superagent.test.js` 验证了“brief 只给 leader+该 worker；report 给 leader+该 worker+archive；scratch 只有 worker；会议只给参与者；archive 不是所有 worker 都能看”。
+
+v0.4 的 `src/role-okr.js` 把人类 OKR 的“O 是方向，KR 是事实变了 + 证据，护栏不是 KR，不把 OKR 变周 KPI”迁移到 leader / worker / side 三种角色：每类有自己的 O、KR、护栏、不做与独立的 done 证据；side 对齐 DSH sidechat 的只读/fork 语义。详见 [ROLE_OKR.md](ROLE_OKR.md)。

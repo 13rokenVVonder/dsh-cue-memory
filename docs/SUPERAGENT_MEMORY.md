@@ -155,6 +155,7 @@ SuperAgent 的哲学是“尽量少占人的注意力”；同样要少占 **age
 
 - `src/store.js`：支持 `brief`、`report`、`meeting`、`archive`、`decision` 类型；`searchInScopes` 支持一个角色读多个 scope；
 - `src/superagent.js`：`RoleMemory`，提供 `brief` / `report` / `scratch` / `meeting` / `decision` / `archiveItem` / `view` / `board`；
+- `src/role-okr.js`：`RoleOKR`，为 leader / worker / side 提供不同的 O、KR、护栏、不做与独立的 done 证据；详见 [ROLE_OKR.md](ROLE_OKR.md)；
 - `test/superagent.test.js`：验证“brief 只给 leader+该 worker；report 给 leader+该 worker+archive；scratch 只有 worker；会议只给参与者和 leader；archive 不是所有 worker 都能看”；
 - 这不是 `dsh-superagent` 的官方实现，也不是对它代码的修改；它是一个**可复用的记忆层原型**，接入 SuperAgent 时只需把 `leader` 绑定到 router 主 Session，把 `worker:<ticket>` 绑定到 worker Session，把 `meeting:<id>` 绑定到会议，把 `archive` 绑定到长期档案。
 

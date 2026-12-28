@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-28
+
+- Added **role-specific OKR** (`src/role-okr.js`): leader/router, worker:<id>, side:<id> each have a different O, KRs, guardrails, "not doing" list and separate `done` evidence.
+- Human-OKR framing: O is direction; KR = "what fact changed + evidence"; guardrails are not KRs; no weekly KPI; review is five-step.
+- Added `okr` and `evidence` record types; `RoleOKR.define/check/review/view/done`.
+- `side` is modeled after DSH sidechat: fork/read-only, no parent goal inheritance, no side-of-side, writes only to its own scope; findings escalate rather than mutate the parent.
+- Added `docs/ROLE_OKR.md` and `examples/role_okr_demo.js`; test count 14 → 16.
+
 ## 0.3.0 — 2026-12-28
 
 - Added **SuperAgent-style role memory prototype** (`src/superagent.js`): one ledger, four views (`leader`, `worker:<id>`, `meeting:<id>`, `archive`).
