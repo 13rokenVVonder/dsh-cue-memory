@@ -6,6 +6,8 @@
 
 `dsh-cue-memory` 是一个 **DSH 0.3.x 社区插件**：纯 Node ESM（无需安装任何 npm 依赖），本地 JSON 存储，给 Harness 增加 6 个记忆工具，覆盖六项设计空白：
 
+> 官方社区讨论帖（Show Your Plugins!）：[deepseek-ai/deepseek-harness#16811](https://github.com/deepseek-ai/deepseek-harness/discussions/16811)
+
 | 设计空白 | 本仓库的实现 |
 |---|---|
 | 跨会话 episodic memory | `memory_write` 持久化 episode/fact/preference/skill/note；按 scope 隔离；跨会话可读（v0.1 由模型显式写入，不做自动会话捕获） |
